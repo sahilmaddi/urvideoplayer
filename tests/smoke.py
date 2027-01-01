@@ -11,6 +11,7 @@ import threading
 import time
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")
 root = Path(sys.argv[1]).resolve()
 tmp = Path(tempfile.mkdtemp())
 os.environ["URVP_DATA"] = str(tmp / "data")

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URVideoPlayer: a Windows video player with AI upscaling</title>
+<meta name="description" content="Free, open source video player for Windows. Plays almost any format, sharpens video to your screen with AI as it plays, converts to 4K and saves videos from links.">
+<meta property="og:title" content="URVideoPlayer">
+<meta property="og:description" content="Free Windows video player that sharpens video with AI as it plays.">
+<meta property="og:image" content="https://urvideoplayer.dpdns.org/img/share.jpg">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="icon.svg" width="30" height="30" alt="">URVideoPlayer</a>
+  <a href="#features">Features</a>
+  <a href="#questions">Questions</a>
+  <a href="https://github.com/sahilmaddi/urvideoplayer">GitHub</a>
+</header>
+<main>
+  <div class="wrap hero">
+    <h1>Low-res video, sharp on your screen</h1>
+    <p>URVideoPlayer is a free Windows player that opens almost any file and upscales it with AI while you watch.</p>
+    <div class="get">
+      <a class="btn" href="https://github.com/sahilmaddi/urvideoplayer/releases/latest/download/URVideoPlayer-Setup.exe">Download for Windows</a>
+      <!-- When the Store listing is live, replace this line with:
+      <a class="btn off" href="https://apps.microsoft.com/detail/YOUR_STORE_ID">Get it from Microsoft Store</a> -->
+      <span class="btn off">Microsoft Store: not available yet</span>
+    </div>
+    <p class="small">64-bit Windows 10 or 11. Free and open source, no ads, no account.</p>
+  </div>
+  <div class="wrap">
+    <div class="compare" id="compare">
+      <img src="img/after.webp" width="1280" height="720" alt="Close-up of a cat, upscaled by URVideoPlayer: the fur and eyes have crisp edges">
+      <img class="top" src="img/before.webp" width="1280" height="720" alt="The same picture with ordinary scaling, which looks soft">
+      <i></i><span class="l">Ordinary scaling</span><span class="r">URVideoPlayer</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare ordinary scaling with URVideoPlayer">
+    </div>
+    <p class="small">Drag to compare. A 400×225 picture enlarged to 1280×720 with the app's 4K conversion model. Results depend on the video and your graphics chip.</p>
+  </div>
+
+  <section class="wrap" id="features">
+    <div class="two">
+      <div>
+        <h2>It tunes itself to your laptop</h2>
+        <p>Upscaling starts on its own. If your graphics chip can't keep up, URVideoPlayer moves to a lighter method so playback stays smooth.</p>
+        <p>The button on the control bar always shows what is happening, like 360p → 720p, and lets you choose the method yourself.</p>
+      </div>
+      <img class="shot" src="img/player.webp" width="1650" height="990" loading="lazy" alt="URVideoPlayer playing a rocket video, with a button reading 360p to 720p">
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="two flip">
+      <div>
+        <h2>Keep a 4K copy, or save from a link</h2>
+        <p>Convert any video to a new 4K file. It uses your graphics chip where it can, and never touches the original.</p>
+        <p>Paste a link to play it straight away or save it in the quality you want. Save only videos you have the right to keep.</p>
+      </div>
+      <img class="shot" src="img/convert.webp" width="1650" height="990" loading="lazy" alt="The start screen with a box for a video link, and the Convert panel turning a 360p video into 4K">
+    </div>
+    <div class="list">
+      <div><h3>Plays almost everything</h3><p>Built on mpv and FFmpeg, the engines behind many well-known players.</p></div>
+      <div><h3>Previews on the seek bar</h3><p>Point anywhere on the timeline to see that moment.</p></div>
+      <div><h3>Picks up where you left off</h3><p>Every video remembers its place.</p></div>
+      <div><h3>Mini player</h3><p>A small window that stays above your work.</p></div>
+      <div><h3>Louder and clearer</h3><p>Volume up to 200%, and a switch that evens out loud and quiet parts.</p></div>
+      <div><h3>Subtitles and audio tracks</h3><p>Load them, switch them and fix their timing.</p></div>
+    </div>
+  </section>
+  <section class="wrap" id="questions">
+    <h2>Questions</h2>
+    <details><summary>Windows says it protected my PC. Is that normal?</summary><p>Yes, for now. The installer isn't code-signed yet, and Windows warns about any app it doesn't recognise. Choose More info, then Run anyway. You can check the file against the SHA-256 on the <a href="https://github.com/sahilmaddi/urvideoplayer/releases/latest">release page</a>.</p></details>
+    <details><summary>Will it show 4K on my screen?</summary><p>Live upscaling goes up to the resolution your screen has. To get a real 4K file for another screen, use Convert.</p></details>
+    <details><summary>Can it save videos from every site?</summary><p>No. It can't save from services with copy protection, such as Netflix, and some sites need you to be signed in. Sites change often, so if one stops working, choose Update the downloader in Settings.</p></details>
+    <details><summary>Do I need a powerful graphics card?</summary><p>No. It works on integrated graphics and adjusts the quality to match.</p></details>
+    <details><summary>How do I remove it?</summary><p>Open Windows Settings, then Apps, and uninstall URVideoPlayer. Your videos stay where they are.</p></details>
+  </section>
+  <div class="wrap end">
+    <a class="btn" href="https://github.com/sahilmaddi/urvideoplayer/releases/latest/download/URVideoPlayer-Setup.exe">Download for Windows</a>
+  </div>
+</main>
+<footer class="wrap small">
+  <a href="privacy.html">Privacy</a>
+  <a href="https://github.com/sahilmaddi/urvideoplayer">Source code (GPL-3.0)</a>
+  <a href="https://github.com/sahilmaddi/urvideoplayer/issues">Report a problem</a>
+  <span>Photos: cat by Stefan van der Walt (CC0), rocket by SpaceX (public domain)</span>
+</footer>
+<script>
+const c=document.getElementById("compare"),r=c.querySelector("input");
+r.addEventListener("input",()=>c.style.setProperty("--x",r.value+"%"));
+</script>
+</body>
+</html>
