@@ -1,0 +1,78 @@
+name: Build Windows app
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["docs/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Assemble the app
+        env: {GITHUB_TOKEN: "${{ github.token }}"}
+        run: |
+          pip install zstandard
+          python packaging/assemble.py dist/URVideoPlayer
+      - name: Smoke test
+        run: dist/URVideoPlayer/runtime/python.exe tests/smoke.py dist/URVideoPlayer
+      - name: Clean up test leftovers
+        shell: bash
+        run: find dist -name __pycache__ -prune -exec rm -rf {} +
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path app/core.py -Pattern '^VERSION = "(.+)"').Matches[0].Groups[1].Value
+          "VERSION=$v" >> $env:GITHUB_ENV
+          $n = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (!(Test-Path $n)) { choco install nsis -y --no-progress }
+          & $n "-DSRC=$PWD\dist\URVideoPlayer" "-DVERSION=$v" "-DOUT=$PWD\URVideoPlayer-Setup.exe" packaging\installer.nsi
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Install, launch and uninstall it
+        shell: pwsh
+        run: |
+          Start-Process .\URVideoPlayer-Setup.exe /S -Wait
+          $d = "$env:LOCALAPPDATA\Programs\URVideoPlayer"
+          if (!(Test-Path ([Environment]::GetFolderPath('Desktop') + "\URVideoPlayer.lnk"))) { throw "no desktop shortcut" }
+          Start-Process "$d\URVideoPlayer.exe"; Start-Sleep 12
+          $p = Get-Process pythonw -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -eq "URVideoPlayer"
+          if (!$p) { Get-Content "$env:LOCALAPPDATA\URVideoPlayer\urvideoplayer.log"; throw "window did not open" }
+          $p | Stop-Process -Force; Start-Sleep 2
+          Start-Process "$d\Uninstall.exe" "/S _?=$d" -Wait
+          if (Test-Path "$d\runtime") { throw "uninstall left files" }
+      - name: Build the Store package
+        shell: pwsh
+        env:
+          STORE_NAME: ${{ vars.STORE_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_DISPLAY: ${{ vars.STORE_PUBLISHER_DISPLAY }}
+        run: |
+          python packaging/msix.py dist/URVideoPlayer $env:VERSION
+          $m = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
+          & $m pack /o /d dist\URVideoPlayer /p URVideoPlayer-Store.msix
+          if ($LASTEXITCODE) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: URVideoPlayer-Setup.exe
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-package
+          path: URVideoPlayer-Store.msix
+          compression-level: 0
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          sha=$(sha256sum URVideoPlayer-Setup.exe | cut -d' ' -f1)
+          { cat packaging/release-notes.md; echo; echo "SHA-256 of \`URVideoPlayer-Setup.exe\`: \`$sha\`"; echo;
+            echo '<details><summary>Bundled components</summary>'; echo; echo '```'; cat dist/URVideoPlayer/BUILD.txt; echo '```'; echo '</details>'; } > notes.md
+          gh release create "$GITHUB_REF_NAME" URVideoPlayer-Setup.exe --title "URVideoPlayer $VERSION" --notes-file notes.md
