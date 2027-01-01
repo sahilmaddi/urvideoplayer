@@ -38,7 +38,7 @@ Only download what you have the right to save.
 - `packaging/installer.nsi` and `packaging/msix.py` make the installer and the Microsoft Store package
 - `tests/smoke.py` plays, converts and downloads on a real Windows machine; GitHub Actions runs it on every build
 
-To release, change `VERSION` in `app/core.py` and push a matching tag such as `v1.0.1`.
+To release, change `VERSION` in `app/core.py` and push to `main`. The build tests the app and publishes the new version.
 
 Settings and the log are in `%LOCALAPPDATA%\URVideoPlayer`.
 

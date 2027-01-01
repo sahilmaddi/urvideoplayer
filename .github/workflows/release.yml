@@ -2,7 +2,6 @@ name: Build Windows app
 on:
   push:
     branches: [main]
-    tags: ["v*"]
     paths-ignore: ["docs/**"]
   workflow_dispatch:
 permissions:
@@ -86,12 +85,13 @@ jobs:
           name: store-package
           path: URVideoPlayer-Store.msix
           compression-level: 0
-      - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish a release if this version is new
+        if: github.ref == 'refs/heads/main'
         shell: bash
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION is already published"; exit 0; fi
           sha=$(sha256sum URVideoPlayer-Setup.exe | cut -d' ' -f1)
           { cat packaging/release-notes.md; echo; echo "SHA-256 of \`URVideoPlayer-Setup.exe\`: \`$sha\`"; echo;
             echo '<details><summary>Bundled components</summary>'; echo; echo '```'; cat dist/URVideoPlayer/BUILD.txt; echo '```'; echo '</details>'; } > notes.md
-          gh release create "$GITHUB_REF_NAME" URVideoPlayer-Setup.exe --title "URVideoPlayer $VERSION" --notes-file notes.md
+          gh release create "v$VERSION" --target "$GITHUB_SHA" URVideoPlayer-Setup.exe --title "URVideoPlayer $VERSION" --notes-file notes.md
