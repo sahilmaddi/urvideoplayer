@@ -2,7 +2,7 @@ name: Build Windows app
 on:
   push:
     branches: [main]
-    paths-ignore: ["docs/**"]
+    paths-ignore: ["docs/**", "packaging/store/**", "**.md", ".github/workflows/site.yml"]
   workflow_dispatch:
 permissions:
   contents: write
