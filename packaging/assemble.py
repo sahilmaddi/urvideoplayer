@@ -94,7 +94,7 @@ def python_packages(versions):
                         "--abi", "none", "--only-binary=:all:", "PySide6_Essentials", "mpv", "yt-dlp[default]",
                         "deno", "pip"], check=True)
         for w in sorted(Path(tmp).glob("*.whl")):
-            z = zipfile.ZipFile(w)
+            z = zipfile.ZipFile(io.BytesIO(w.read_bytes()))     # keep no handle, or Windows can't delete it
             for n in z.namelist():
                 if n.endswith("/") or DROP_QT.match(n):
                     continue
