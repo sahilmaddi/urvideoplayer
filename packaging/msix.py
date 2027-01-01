@@ -2,7 +2,7 @@
 
     python packaging/msix.py dist/URVideoPlayer 1.0.0
 
-Identity comes from Partner Center (Product management > Product identity) through
+The identity is the one Partner Center assigned (Product management > Product identity); forks can set
 STORE_NAME, STORE_PUBLISHER and STORE_PUBLISHER_DISPLAY. The Store signs the package itself.
 """
 import os
@@ -12,9 +12,9 @@ from pathlib import Path
 from xml.sax.saxutils import quoteattr, escape
 
 src, version = Path(sys.argv[1]), sys.argv[2]
-name = os.environ.get("STORE_NAME") or "URVideoPlayer.Test"
-publisher = os.environ.get("STORE_PUBLISHER") or "CN=URVideoPlayer Test"
-display = os.environ.get("STORE_PUBLISHER_DISPLAY") or "URVideoPlayer"
+name = os.environ.get("STORE_NAME") or "MaddiSahil.URVideoPlayer"
+publisher = os.environ.get("STORE_PUBLISHER") or "CN=B7B5D958-CB82-401B-9931-A4DDF7AB86A6"
+display = os.environ.get("STORE_PUBLISHER_DISPLAY") or "MaddiSahil"
 TYPES = ("mp4 mkv webm avi mov wmv flv m4v mpg mpeg ts m2ts mts vob ogv 3gp asf divx "
          "mp3 flac wav aac m4a ogg opus wma aiff ac3 mka ape").split()
 shutil.copytree(Path(__file__).parent / "assets", src / "Assets", dirs_exist_ok=True)

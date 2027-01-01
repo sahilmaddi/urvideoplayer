@@ -85,6 +85,13 @@ jobs:
           name: store-package
           path: URVideoPlayer-Store.msix
           compression-level: 0
+      - name: Keep the newest Store package ready to upload
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release view store-package >/dev/null 2>&1 || gh release create store-package --prerelease --target "$GITHUB_SHA" --title "Microsoft Store package" --notes "For uploading to Partner Center. It is unsigned, so Windows won't install it directly. To install the app, use the latest URVideoPlayer release."
+          gh release upload store-package URVideoPlayer-Store.msix --clobber
       - name: Publish a release if this version is new
         if: github.ref == 'refs/heads/main'
         shell: bash

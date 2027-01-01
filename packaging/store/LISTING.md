@@ -1,17 +1,7 @@
 # Microsoft Store submission
 
-## 1. Account and name
-1. Register as an individual developer (free) at https://storedeveloper.microsoft.com with a personal Microsoft account.
-2. In Partner Center, open Apps and games > New product > MSIX or PWA app, and reserve **URVideoPlayer**.
-3. Open Product management > Product identity and copy the three values into GitHub: repository Settings > Secrets and variables > Actions > Variables.
-
-| GitHub variable | Partner Center value |
-|---|---|
-| `STORE_NAME` | Package/Identity/Name |
-| `STORE_PUBLISHER` | Package/Identity/Publisher |
-| `STORE_PUBLISHER_DISPLAY` | Package/Properties/PublisherDisplayName |
-
-4. Run Actions > Build Windows app > Run workflow. Download **store-package** from the finished run, unzip it, and upload `URVideoPlayer-Store.msix` in Partner Center. The Store signs it.
+## 1. Package
+The name is reserved (Store ID 9NCNM9SRDJT0) and its identity is set in `packaging/msix.py`. Every build of `main` refreshes `URVideoPlayer-Store.msix` in the `store-package` prerelease. Upload that file in Partner Center; the Store signs it.
 
 ## 2. Form answers
 - **Category:** Photo & video. **Price:** Free.
